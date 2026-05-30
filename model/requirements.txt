@@ -1,0 +1,12 @@
+# Environment to RUN the model (distinct from the repo-root scorer requirements.txt).
+# On the cluster we use a conda env; these are the key deps:
+numpy
+pandas
+pyarrow
+scikit-learn
+lightgbm
+rdkit            # rdkit-pypi on some platforms
+torch            # CPU is fine; GPU (CUDA) optional for embeddings/MLP
+transformers     # for ChemBERTa-77M embeddings (transformers<=4.x for MoLFormer-XL)
+# optional / interpretability:
+# gseapy          # gene-program GSEA in report.py

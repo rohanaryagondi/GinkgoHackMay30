@@ -4,6 +4,10 @@ A local stand-in for the contest leaderboard. Push a predictions file, GitHub
 Actions scores it **the exact way the judges will**, and you get the
 Mejia-weighted MSE (wMSE) back in the Actions log and the job summary.
 
+> **New here?** Read **[MODEL.md](MODEL.md)** — how our current model works and where we
+> stand (best scaffold-CV wMSE **0.4680**, vs the 0.5352 mean baseline). The model code is
+> in **[`model/`](model/)**.
+
 The contest judges score against **hidden test-compound truth** that we do not
 have. So this repo scores against a **scaffold holdout**: a fixed set of 180
 **training** compounds (truth known) held out by Bemis-Murcko scaffold — scored
