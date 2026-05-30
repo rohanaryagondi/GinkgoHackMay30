@@ -1,0 +1,52 @@
+name: Score holdout submission
+
+# Scores a pushed submission against the scaffold-holdout the SAME way the contest
+# judges score the hidden test set: official metric + real Mejia weights, active
+# subset only. Triggers when a submission parquet is pushed, or run manually.
+on:
+  push:
+    paths:
+      - "submissions/**"
+  workflow_dispatch:
+    inputs:
+      submission:
+        description: "Path to a submission parquet (default: newest in submissions/)"
+        required: false
+        default: ""
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Score
+        run: |
+          python score.py ${{ github.event.inputs.submission }}
+
+      - name: Show result in log
+        if: always()
+        run: |
+          if [ -f last_score.json ]; then
+            echo "----- last_score.json -----"
+            cat last_score.json
+          fi
+
+      - name: Upload score artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: last_score
+          path: last_score.json
+          if-no-files-found: ignore

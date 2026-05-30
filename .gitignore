@@ -1,0 +1,11 @@
+# scoring output (regenerated every run)
+last_score.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# os
+.DS_Store

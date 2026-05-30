@@ -1,0 +1,6 @@
+# Minimal deps to run score.py. The official scorer (metrics.py) is vendored
+# under vendor/vcpi_prediction_contest/ and needs only numpy + pandas; pyarrow
+# is for reading/writing the parquet artifacts.
+numpy
+pandas
+pyarrow
